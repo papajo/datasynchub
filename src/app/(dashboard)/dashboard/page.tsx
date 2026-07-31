@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Tooltip } from "@/components/ui/tooltip";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api";
 
@@ -153,7 +154,7 @@ export default function DashboardOverview() {
         <div>
           <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Overview Dashboard</h1>
           <p className="text-slate-500 dark:text-slate-400 mt-1">
-            Real-time status of unified catalogs, golden records, and governance rules.
+            Monitor synchronized data, trusted records, and governance rules from one dashboard.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -204,7 +205,11 @@ export default function DashboardOverview() {
         <Card>
           <CardContent className="pt-6 flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-slate-500">Golden Records</p>
+              <Tooltip content="A Golden Record (or master profile) is a single, consolidated, and highly accurate profile constructed by combining duplicate data from all your connected sources (Shopify, Salesforce, Stripe), resolving conflicts to create a 'single source of truth'.">
+                <p className="text-sm font-medium text-slate-500 border-b border-dashed border-slate-350 pb-0.5 cursor-help">
+                  Golden Records
+                </p>
+              </Tooltip>
               <h3 className="text-3xl font-bold text-slate-900 mt-1">{goldenRecords.length}</h3>
               <p className="text-xs text-emerald-600 font-semibold mt-1.5 flex items-center gap-1">
                 <TrendingUp className="h-3 w-3" />
@@ -448,7 +453,12 @@ export default function DashboardOverview() {
           {/* System Sync Card */}
           <Card className="bg-slate-900 border-slate-800 text-white">
             <CardContent className="pt-6 space-y-4">
-              <h3 className="text-lg font-bold">Unification Progress</h3>
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-bold">Unification Progress</h3>
+                <Tooltip content="A Unified Catalog is a centralized index that lists metadata, fields, and API configurations of all connected data systems, ensuring consistent naming and structure across your organization.">
+                  <span className="text-[10px] font-bold bg-slate-800 text-indigo-300 border border-slate-700/50 px-2 py-0.5 rounded cursor-help">Unified Catalog</span>
+                </Tooltip>
+              </div>
               <p className="text-sm text-slate-400">
                 DataSyncHub connects multiple SaaS platforms, eliminating silos to create a single customer / product record.
               </p>

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Tooltip } from "@/components/ui/tooltip";
 
 interface MappingItem {
   sourceField: string;
@@ -178,7 +179,9 @@ export default function DataMappingPage() {
               <div className="h-8 w-8 bg-white/10 rounded-lg flex items-center justify-center text-indigo-300">
                 <Sparkles className="h-4.5 w-4.5" />
               </div>
-              <h4 className="font-bold text-base">Golden Record Precedence</h4>
+              <Tooltip content="Golden Record Precedence defines which integration is the most trusted source of truth. If multiple apps (Shopify, Salesforce) have data for the same record, values from the higher rank win during automatic conflict consolidation.">
+                <h4 className="font-bold text-base border-b border-dashed border-indigo-300 pb-0.5 inline-block cursor-help">Golden Record Precedence</h4>
+              </Tooltip>
               <p className="text-xs text-indigo-200 leading-relaxed">
                 Conflict resolution uses field precedence ranks. If multiple systems match a record, values from higher-precedence systems are selected by default.
               </p>
@@ -198,7 +201,13 @@ export default function DataMappingPage() {
                   </span>
                 </CardTitle>
                 <CardDescription>
-                  Map raw ingested parameters to the unified master schema.
+                  Map raw ingested parameters to the{" "}
+                  <Tooltip content="A unified master schema is the standard field layout that all data sources map into. Standardizing fields enables the matching engine to run comparisons and consolidate duplicates successfully.">
+                    <span className="border-b border-dashed border-slate-400 pb-0.5 font-medium text-slate-650 cursor-help">
+                      unified master schema
+                    </span>
+                  </Tooltip>
+                  .
                 </CardDescription>
               </div>
               <div className="flex items-center gap-3 w-full sm:w-auto">

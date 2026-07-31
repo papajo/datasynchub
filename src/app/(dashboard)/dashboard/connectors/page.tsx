@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Tooltip } from "@/components/ui/tooltip";
 
 interface Connector {
   id: string;
@@ -101,7 +102,13 @@ curl -X ${apiMethod} ${apiUrl} \\
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Source Connectors</h1>
         <p className="text-slate-500 dark:text-slate-400 mt-1">
-          Synchronize data catalogs from popular business apps or expose incoming webhooks and custom APIs.
+          Synchronize{" "}
+          <Tooltip content="A data catalog is an organized inventory of data assets in an organization. In DataSyncHub, synchronizing catalogs from Shopify, Stripe, etc., builds a single 'Unified Catalog' mapping schemas and structures of all sources.">
+            <span className="border-b border-dashed border-slate-400 pb-0.5 font-medium text-slate-700 dark:text-slate-300 cursor-help">
+              data catalogs
+            </span>
+          </Tooltip>{" "}
+          from popular business apps or expose incoming webhooks and custom APIs.
         </p>
       </div>
 
