@@ -199,11 +199,11 @@ export default function MLTrainingPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
+          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
             <BrainCircuit className="h-8 w-8 text-indigo-650" />
             ML Training & Active Learning
           </h1>
-          <p className="text-slate-500 mt-1">
+          <p className="text-slate-500 dark:text-slate-400 mt-1">
             Improve linkage accuracy by training a Logistic Regression classifier on ambiguous record pairs.
           </p>
         </div>

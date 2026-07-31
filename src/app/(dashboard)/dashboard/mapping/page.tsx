@@ -133,8 +133,8 @@ export default function DataMappingPage() {
     <div className="space-y-8 max-w-7xl mx-auto pb-12">
       {/* Page Header */}
       <div>
-        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Data Mapping Schema Builder</h1>
-        <p className="text-slate-500 mt-1">
+        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Data Mapping Schema Builder</h1>
+        <p className="text-slate-500 dark:text-slate-400 mt-1">
           Define ingestion rules and field-level priority schemas to resolve merge conflicts.
         </p>
       </div>

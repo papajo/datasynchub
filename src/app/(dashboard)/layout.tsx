@@ -14,10 +14,10 @@ export default function DashboardLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-gray-50">
+      <body className="min-h-screen bg-gray-50 dark:bg-slate-950 dark:text-slate-100">
         <div className="flex min-h-screen">
           <Sidebar />
-          <main className="flex-1 overflow-auto p-6 lg:ml-64">
+          <main className="flex-1 overflow-auto p-6 lg:ml-64 bg-gray-50 dark:bg-slate-950">
             {children}
           </main>
         </div>

@@ -142,8 +142,8 @@ export default function AuditTrailPage() {
     <div className="space-y-8 max-w-7xl mx-auto pb-12">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Audit Trail & Data Lineage</h1>
-        <p className="text-slate-500 mt-1">
+        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Audit Trail & Data Lineage</h1>
+        <p className="text-slate-500 dark:text-slate-400 mt-1">
           GDPR/CCPA ready lineage mapping. Track every golden record consolidation back to its original source payload.
         </p>
       </div>
