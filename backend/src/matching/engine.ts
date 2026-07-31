@@ -1,4 +1,8 @@
 import type { DuplicateCluster, MatchResult, RawRecord } from "../types";
+import { LogisticRegressionClassifier } from "./classifier";
+import { extractFeatures } from "./features";
+
+export const activeModel = new LogisticRegressionClassifier();
 
 /**
  * Duplicate-detection engine.
@@ -57,42 +61,21 @@ export function companyMatches(a: string | null | undefined, b: string | null | 
  *  so the API — and the human reviewing it — can see *why* two
  *  records were linked, not just a bare confidence number. */
 export function pairScore(r1: RawRecord, r2: RawRecord): MatchResult {
-  let score = 0;
+  const features = extractFeatures(r1, r2);
+  const prob = activeModel.predict(features);
+  const score = Math.round(prob * 100);
+
   const reasons: string[] = [];
+  const [nameSim, emailEq, domainEq, phoneEq, compMatch] = features;
 
-  const e1 = norm(r1.email);
-  const e2 = norm(r2.email);
-  if (e1 && e2 && e1 === e2) {
-    score += 45;
-    reasons.push("exact email match");
-  } else if (e1 && e2) {
-    const d1 = emailDomain(r1.email);
-    const d2 = emailDomain(r2.email);
-    if (d1 && d1 === d2 && !FREEMAIL_DOMAINS.has(d1)) {
-      score += 15;
-      reasons.push("shared company email domain");
-    }
-  }
+  if (emailEq === 1) reasons.push("exact email match");
+  else if (domainEq === 1) reasons.push("shared company email domain");
+  
+  if (phoneEq === 1) reasons.push("exact phone match");
+  if (compMatch === 1) reasons.push("company name match");
+  if (nameSim >= 0.5) reasons.push("name similarity");
 
-  const p1 = norm(r1.phone);
-  const p2 = norm(r2.phone);
-  if (!isEmpty(p1) && !isEmpty(p2) && p1 === p2) {
-    score += 30;
-    reasons.push("exact phone match");
-  }
-
-  if (companyMatches(r1.company, r2.company)) {
-    score += 30;
-    reasons.push("company name match");
-  }
-
-  const nameScore = nameSimilarity(r1.name, r2.name);
-  if (nameScore > 0) {
-    score += nameScore * 30;
-    if (nameScore >= 0.5) reasons.push("name similarity");
-  }
-
-  return { score: Math.min(100, Math.round(score)), reasons };
+  return { score, reasons };
 }
 
 /**

@@ -9,6 +9,7 @@ import {
   Cable,
   History,
   Activity,
+  BrainCircuit,
 } from "lucide-react";
 
 export function Sidebar() {
@@ -18,6 +19,7 @@ export function Sidebar() {
     { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
     { href: "/dashboard/mapping", label: "Data Mapping", icon: GitMerge },
     { href: "/dashboard/governance", label: "Data Governance", icon: ShieldCheck },
+    { href: "/dashboard/ml-training", label: "ML Training", icon: BrainCircuit },
     { href: "/dashboard/connectors", label: "Connectors", icon: Cable },
     { href: "/dashboard/audit", label: "Audit & Lineage", icon: History },
   ];

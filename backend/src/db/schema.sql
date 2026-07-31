@@ -36,3 +36,16 @@ CREATE TABLE IF NOT EXISTS audit_log (
 
 CREATE INDEX IF NOT EXISTS idx_raw_records_status ON raw_records(status);
 CREATE INDEX IF NOT EXISTS idx_audit_log_created_at ON audit_log(created_at);
+
+CREATE TABLE IF NOT EXISTS labeled_pairs (
+  record_id_1 TEXT NOT NULL,
+  record_id_2 TEXT NOT NULL,
+  label INTEGER NOT NULL,                     -- 1 = match, 0 = non-match
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (record_id_1, record_id_2)
+);
+
+CREATE TABLE IF NOT EXISTS model_state (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);

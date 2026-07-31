@@ -4,6 +4,7 @@ import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
 import { recordsRouter } from "./routes/records.routes";
 import { clustersRouter, goldenRecordsRouter } from "./routes/clusters.routes";
 import { auditRouter } from "./routes/audit.routes";
+import { mlRouter } from "./routes/ml.routes";
 
 export function createApp() {
   const app = express();
@@ -15,6 +16,7 @@ export function createApp() {
   app.use("/api/clusters", clustersRouter);
   app.use("/api/golden-records", goldenRecordsRouter);
   app.use("/api/audit", auditRouter);
+  app.use("/api/ml", mlRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
