@@ -1,0 +1,27 @@
+import { Sidebar } from "@/components/shared/sidebar";
+import type { Metadata } from "next";
+import "@/app/globals.css";
+
+export const metadata: Metadata = {
+  title: "DataSyncHub — Dashboard",
+  description: "Master Data Management Platform",
+};
+
+export default function DashboardLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className="min-h-screen bg-gray-50">
+        <div className="flex min-h-screen">
+          <Sidebar />
+          <main className="flex-1 overflow-auto p-6 lg:ml-64">
+            {children}
+          </main>
+        </div>
+      </body>
+    </html>
+  );
+}
